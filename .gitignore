@@ -1,0 +1,35 @@
+# Binary builds
+# Ignora el ejecutable que generas con go build
+/aggregator
+/main
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Dependency directories
+# Go descarga las dependencias en $GOPATH/pkg/mod, pero si usas 'vendor/', 
+# a veces es mejor ignorarlo (aunque algunos equipos prefieren subirlo).
+# vendor/
+
+# Docker and IDEs
+# Archivos específicos de VS Code, JetBrains o el OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment variables
+# Por si decides añadir un archivo .env para las URLs de las aerolíneas
+.env
+.env.local
+
+# Logs
+# Archivos de log que el servidor pueda generar
+*.log
+
+# Testing
+# Reportes de cobertura de tests
+coverage.out
+coverage.html
