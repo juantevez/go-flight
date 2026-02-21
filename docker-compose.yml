@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  # El Servidor en Go
+  api:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: travel-api
+    ports:
+      - "8080:8080"
+    environment:
+      - APP_PORT=8080
+    # Esto ayuda a que los logs se vean casi en tiempo real
+    tty: true
+    stdin_open: true
+
+  # Locust para las pruebas de carga
+  locust:
+    image: locustio/locust
+    container_name: travel-locust
+    ports:
+      - "8089:8089"
+    volumes:
+      - ./:/mnt/locust
+    command: -f /mnt/locust/locustfile.py --host http://api:8080
+    depends_on:
+      - api
+      

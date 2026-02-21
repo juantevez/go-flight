@@ -33,3 +33,8 @@ Thumbs.db
 # Reportes de cobertura de tests
 coverage.out
 coverage.html
+
+# Python (Locust)
+__pycache__/
+*.py[cod]
+*$py.class
